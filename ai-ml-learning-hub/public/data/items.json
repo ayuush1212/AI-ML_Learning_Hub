@@ -1,0 +1,319 @@
+[
+  {
+    "id": 1,
+    "name": "Linear Regression",
+    "type": "algorithm",
+    "category": "supervised",
+    "difficulty": "beginner",
+    "summary": "Predicts a number from input features.",
+    "description": "Fits a straight line through the data to predict a continuous value.",
+    "useCases": ["House prices", "Sales forecasting"],
+    "howItWorks": [
+      "Plot the training data as points on a graph.",
+      "Find the straight line that is closest to all the points.",
+      "Measure the error between the line and each point.",
+      "Adjust the line until the total error is as small as possible.",
+      "Use the line to predict values for new inputs."
+    ],
+    "pros": ["Simple and fast to train", "Easy to explain to others", "Works well when the relationship is roughly linear"],
+    "cons": ["Struggles with curved relationships", "Sensitive to outliers"],
+    "example": "Predicting a house price from its size in square feet."
+  },
+  {
+    "id": 2,
+    "name": "Logistic Regression",
+    "type": "algorithm",
+    "category": "supervised",
+    "difficulty": "beginner",
+    "summary": "Predicts categories such as Yes/No.",
+    "description": "Uses a logistic function to estimate the probability of a class.",
+    "useCases": ["Spam detection", "Disease prediction"],
+    "howItWorks": [
+      "Combine the input features into a single score.",
+      "Pass the score through the logistic (sigmoid) function to get a probability between 0 and 1.",
+      "Compare the probability with a threshold, usually 0.5.",
+      "Output the class: Yes if the probability is above the threshold, otherwise No.",
+      "Adjust the weights during training to reduce the prediction error."
+    ],
+    "pros": ["Gives probabilities, not just labels", "Fast and easy to interpret", "A good first model for classification"],
+    "cons": ["Only draws a straight decision boundary", "Needs extra work for many classes"],
+    "example": "Deciding whether an email is spam or not spam."
+  },
+  {
+    "id": 3,
+    "name": "Decision Tree",
+    "type": "algorithm",
+    "category": "supervised",
+    "difficulty": "intermediate",
+    "summary": "Makes predictions through a sequence of decisions.",
+    "description": "Splits data into branches based on feature values.",
+    "useCases": ["Loan approval", "Medical diagnosis"],
+    "howItWorks": [
+      "Start with all the data at the top (the root).",
+      "Pick the question that splits the data best, like 'Is income above 50k?'.",
+      "Split the data into branches based on the answer.",
+      "Repeat on each branch until the groups are pure or small.",
+      "To predict, follow the questions down to a final answer."
+    ],
+    "pros": ["Easy to visualize and explain", "Handles numbers and categories"],
+    "cons": ["Can overfit if it grows too deep", "Small data changes can change the tree"],
+    "example": "Deciding whether to approve a loan based on income and credit history."
+  },
+  {
+    "id": 4,
+    "name": "Random Forest",
+    "type": "algorithm",
+    "category": "supervised",
+    "difficulty": "intermediate",
+    "summary": "Combines many decision trees for better accuracy.",
+    "description": "Builds multiple trees and uses voting or averaging for predictions.",
+    "useCases": ["Fraud detection", "Customer churn prediction"],
+    "howItWorks": [
+      "Take many random samples of the training data.",
+      "Train one decision tree on each sample, using random subsets of the features.",
+      "Ask every tree to make its own prediction.",
+      "Combine the answers by voting (classification) or averaging (regression)."
+    ],
+    "pros": ["More accurate and stable than a single tree", "Reduces overfitting", "Shows which features matter most"],
+    "cons": ["Slower and larger than one tree", "Harder to explain than a single tree"],
+    "example": "Flagging suspicious card transactions as possible fraud."
+  },
+  {
+    "id": 5,
+    "name": "K-Nearest Neighbours",
+    "type": "algorithm",
+    "category": "supervised",
+    "difficulty": "beginner",
+    "summary": "Classifies data based on nearby examples.",
+    "description": "Finds the closest K data points and predicts using their labels.",
+    "useCases": ["Recommendation systems", "Pattern recognition"],
+    "howItWorks": [
+      "Choose a value for K, such as 5.",
+      "Measure the distance from the new point to every training point.",
+      "Pick the K closest points.",
+      "Let those neighbours vote on the class (or average their values)."
+    ],
+    "pros": ["Very simple to understand", "No training step needed"],
+    "cons": ["Slow on large datasets", "Sensitive to the scale of the features"],
+    "example": "Recommending a movie by finding users with similar ratings."
+  },
+  {
+    "id": 6,
+    "name": "Support Vector Machine",
+    "type": "algorithm",
+    "category": "supervised",
+    "difficulty": "intermediate",
+    "summary": "Separates classes using an optimal boundary.",
+    "description": "Finds the hyperplane that maximises the distance between classes.",
+    "useCases": ["Image classification", "Text categorisation"],
+    "howItWorks": [
+      "Plot the data points of each class.",
+      "Look for the boundary that separates the classes.",
+      "Choose the boundary with the widest gap (margin) to the nearest points of each class.",
+      "Use a kernel to handle data that cannot be split by a straight line.",
+      "Classify new points by which side of the boundary they fall on."
+    ],
+    "pros": ["Works well with many features", "Effective on small and medium datasets"],
+    "cons": ["Slow on very large datasets", "Needs careful choice of kernel and settings"],
+    "example": "Sorting news articles into topics like sports or politics."
+  },
+  {
+    "id": 7,
+    "name": "Naive Bayes",
+    "type": "algorithm",
+    "category": "supervised",
+    "difficulty": "beginner",
+    "summary": "A fast classifier based on probability.",
+    "description": "Uses Bayes theorem and assumes features are independent, which keeps it simple and quick.",
+    "useCases": ["Spam filtering", "Sentiment analysis"],
+    "howItWorks": [
+      "Count how often each feature appears in each class in the training data.",
+      "Turn those counts into probabilities.",
+      "For a new item, multiply the probabilities of its features for each class.",
+      "Choose the class with the highest result."
+    ],
+    "pros": ["Very fast to train and predict", "Works well with text", "Needs little training data"],
+    "cons": ["Assumes features are independent, which is rarely true", "Probabilities can be unreliable"],
+    "example": "Marking a message as positive or negative from the words it contains."
+  },
+  {
+    "id": 8,
+    "name": "Convolutional Neural Network",
+    "type": "algorithm",
+    "category": "supervised",
+    "difficulty": "advanced",
+    "summary": "A neural network designed for images.",
+    "description": "Uses filters that slide over an image to detect edges, shapes and finally whole objects.",
+    "useCases": ["Face recognition", "Medical imaging"],
+    "howItWorks": [
+      "Slide small filters over the image to detect simple patterns like edges.",
+      "Apply pooling layers to shrink the image and keep the strongest signals.",
+      "Stack more layers so later ones detect shapes and then whole objects.",
+      "Flatten the result and pass it through dense layers.",
+      "Output the predicted class, such as cat or dog."
+    ],
+    "pros": ["Excellent accuracy on images", "Learns useful features by itself"],
+    "cons": ["Needs a lot of data and computing power", "Hard to interpret"],
+    "example": "Recognising handwritten digits or faces in photos."
+  },
+  {
+    "id": 9,
+    "name": "K-Means Clustering",
+    "type": "algorithm",
+    "category": "unsupervised",
+    "difficulty": "beginner",
+    "summary": "Groups similar data points into K clusters.",
+    "description": "Repeatedly assigns points to the nearest centre and moves the centres until the groups stabilise.",
+    "useCases": ["Customer segmentation", "Image compression"],
+    "howItWorks": [
+      "Choose how many groups (K) you want.",
+      "Place K centre points at random.",
+      "Assign every data point to its nearest centre.",
+      "Move each centre to the average of its group.",
+      "Repeat until the centres stop moving."
+    ],
+    "pros": ["Easy to understand and implement", "Fast on large datasets"],
+    "cons": ["You must choose K in advance", "Results depend on the starting centres"],
+    "example": "Grouping shop customers by age and spending to plan offers."
+  },
+  {
+    "id": 10,
+    "name": "Principal Component Analysis",
+    "type": "algorithm",
+    "category": "unsupervised",
+    "difficulty": "intermediate",
+    "summary": "Reduces many features to a few important ones.",
+    "description": "Finds new axes that keep as much variation in the data as possible, so you can use fewer features.",
+    "useCases": ["Data visualization", "Noise reduction"],
+    "howItWorks": [
+      "Standardise the data so every feature has a similar scale.",
+      "Find the direction in which the data varies the most (the first component).",
+      "Find the next direction, at a right angle to the first, with the most remaining variation.",
+      "Keep only the first few components.",
+      "Project the data onto them to get a smaller dataset."
+    ],
+    "pros": ["Cuts the number of features", "Helps visualize high-dimensional data", "Can remove noise"],
+    "cons": ["The new features are harder to interpret", "Only captures linear patterns"],
+    "example": "Squeezing 50 measurements per customer into 2 numbers for a plot."
+  },
+  {
+    "id": 11,
+    "name": "Q-Learning",
+    "type": "algorithm",
+    "category": "reinforcement",
+    "difficulty": "advanced",
+    "summary": "An agent learns the best actions through rewards.",
+    "description": "Stores a value for each state and action pair and updates it from the rewards it receives.",
+    "useCases": ["Game playing", "Robot navigation"],
+    "howItWorks": [
+      "Create a table with a value (Q-value) for every state and action pair, starting at zero.",
+      "In the current state, choose an action, sometimes exploring at random.",
+      "Take the action and receive a reward and a new state.",
+      "Update the Q-value using the reward and the best value of the next state.",
+      "Repeat many times until the table guides good decisions."
+    ],
+    "pros": ["Needs no model of the environment", "Simple to implement for small problems"],
+    "cons": ["The table gets huge with many states", "Can learn slowly"],
+    "example": "A robot learning to find the exit of a maze by trial and error."
+  },
+  {
+    "id": 12,
+    "name": "Iris Dataset",
+    "type": "dataset",
+    "category": "supervised",
+    "difficulty": "beginner",
+    "summary": "150 flowers in 3 species, 4 measurements each.",
+    "description": "A classic small dataset used to practise classification.",
+    "useCases": ["Learning classification"],
+    "howItWorks": [
+      "Load the 150 rows, one per flower.",
+      "Use the four measurements (sepal length, sepal width, petal length, petal width) as features.",
+      "Use the species (setosa, versicolor or virginica) as the label.",
+      "Split the data into training and test sets.",
+      "Train a model and check its accuracy on the test set."
+    ],
+    "pros": ["Tiny and clean, so it runs instantly", "Perfect for learning the basics"],
+    "cons": ["Too small and easy for real-world conclusions"],
+    "example": "Training a Decision Tree to tell the three species apart."
+  },
+  {
+    "id": 13,
+    "name": "MNIST",
+    "type": "dataset",
+    "category": "supervised",
+    "difficulty": "intermediate",
+    "summary": "70,000 images of handwritten digits.",
+    "description": "Grayscale 28x28 images labelled 0 to 9.",
+    "useCases": ["Image classification", "Neural network practice"],
+    "howItWorks": [
+      "Load the images, 60,000 for training and 10,000 for testing.",
+      "Scale the pixel values from 0 to 255 down to 0 to 1.",
+      "Feed the images to a neural network or another classifier.",
+      "Train it to predict the digit from 0 to 9.",
+      "Measure accuracy on the test images."
+    ],
+    "pros": ["Well known, with many tutorials", "Small enough to train on a laptop"],
+    "cons": ["Considered too easy for modern models", "Only handwritten digits"],
+    "example": "Building a small CNN that reads handwritten digits."
+  },
+  {
+    "id": 14,
+    "name": "CIFAR-10",
+    "type": "dataset",
+    "category": "supervised",
+    "difficulty": "intermediate",
+    "summary": "60,000 small colour images in 10 classes.",
+    "description": "32x32 colour images of objects like cars, birds and ships, used to practise image classification.",
+    "useCases": ["CNN practice", "Benchmarking"],
+    "howItWorks": [
+      "Load the images, 50,000 for training and 10,000 for testing.",
+      "Scale and, if you like, augment the images by flipping them.",
+      "Train a convolutional neural network on the 10 classes.",
+      "Check accuracy on the test set.",
+      "Compare results with other models on the same data."
+    ],
+    "pros": ["A step up in difficulty from MNIST", "Widely used for comparing models"],
+    "cons": ["Images are very small and low quality", "Needs a CNN and some training time"],
+    "example": "Training a CNN to tell a ship from a truck."
+  },
+  {
+    "id": 15,
+    "name": "Titanic Dataset",
+    "type": "dataset",
+    "category": "supervised",
+    "difficulty": "beginner",
+    "summary": "Passenger details and who survived.",
+    "description": "A table of passengers with age, class and fare, used to predict survival.",
+    "useCases": ["Beginner classification", "Data cleaning practice"],
+    "howItWorks": [
+      "Load the passenger table, which has fields like class, sex, age and fare.",
+      "Fill in or remove the missing ages.",
+      "Convert text columns, such as sex, into numbers.",
+      "Train a classifier to predict whether a passenger survived.",
+      "Check which features mattered most."
+    ],
+    "pros": ["Great for practising data cleaning", "Easy to understand the problem"],
+    "cons": ["Small dataset", "Has missing values that must be handled"],
+    "example": "Predicting survival with Logistic Regression."
+  },
+  {
+    "id": 16,
+    "name": "Mall Customers Dataset",
+    "type": "dataset",
+    "category": "unsupervised",
+    "difficulty": "beginner",
+    "summary": "Customer age, income and spending score.",
+    "description": "A small dataset of 200 customers, commonly used to practise clustering.",
+    "useCases": ["Clustering practice", "Customer segmentation"],
+    "howItWorks": [
+      "Load the 200 customers with age, annual income and spending score.",
+      "Pick the columns to cluster on, often income and spending score.",
+      "Run K-Means with a few values of K.",
+      "Plot the clusters in different colours.",
+      "Name each group, such as high income and high spending."
+    ],
+    "pros": ["Small and clean", "Easy to visualize in two dimensions"],
+    "cons": ["Too small for real conclusions", "Has no true labels to check against"],
+    "example": "Finding customer groups with K-Means."
+  }
+]
