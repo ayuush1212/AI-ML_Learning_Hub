@@ -14,7 +14,7 @@ Built for **Dynamic Web Development with React.js (11630203), Semester III, Fina
 
 ## Live Demo
 
-- **Live link:** [paste your Vercel or Netlify link after deploying]
+- **Live link:** [https://ai-ml-learning-hub-nine.vercel.app/]
 - **GitHub repository:** https://github.com/ayuush1212/ai-ml-learning-hub
 
 ## Features
